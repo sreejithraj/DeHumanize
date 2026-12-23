@@ -1,6 +1,6 @@
-from utils.preprocessing import load_image
-from utils.resolution import get_auto_width
-from renderers import RENDERERS
+from dehumanize.utils.preprocessing import load_image
+from dehumanize.utils.resolution import get_auto_width
+from dehumanize.renderers import RENDERERS
 
 
 

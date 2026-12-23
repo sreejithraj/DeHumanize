@@ -1,6 +1,6 @@
 import math
 import shutil
-from renderers import RENDERERS
+from dehumanize.renderers import RENDERERS
 
 
 DEFAULT_TERMINAL_SIZE = (80, 24)

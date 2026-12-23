@@ -1,7 +1,7 @@
 import cv2
 from PIL import Image
-from renderers import RENDERERS
-from utils.resolution import get_auto_width
+from dehumanize.renderers import RENDERERS
+from dehumanize.utils.resolution import get_auto_width
 import math
 import sys
 import time

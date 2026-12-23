@@ -6,8 +6,8 @@ from rich.table import Table
 from rich.text import Text
 from rich import box
 
-from renderers import RENDERERS
-from players.webcam import detect_cameras
+from dehumanize.renderers import RENDERERS
+from dehumanize.players.webcam import detect_cameras
 
 console = Console()
 

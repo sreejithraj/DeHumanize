@@ -1,8 +1,8 @@
-from players.image import play_image
-from players.video import play_video
-from players.webcam import play_webcam
+from dehumanize.players.image import play_image
+from dehumanize.players.video import play_video
+from dehumanize.players.webcam import play_webcam
 
-from ui.menu import (
+from dehumanize.ui.menu import (
     clear_screen,
     show_main_menu,
     select_source,

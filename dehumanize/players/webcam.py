@@ -4,8 +4,8 @@ import time
 import cv2
 from PIL import Image
 from pygrabber.dshow_graph import FilterGraph
-from renderers import RENDERERS
-from utils.resolution import get_auto_width
+from dehumanize.renderers import RENDERERS
+from dehumanize.utils.resolution import get_auto_width
 
 
 # ==================== CAMERA DETECTION ====================

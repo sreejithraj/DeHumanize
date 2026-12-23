@@ -1,6 +1,6 @@
 import time
-from renderers import RENDERERS
-from players.video import extract_frame, get_video_info
+from dehumanize.renderers import RENDERERS
+from dehumanize.players.video import extract_frame, get_video_info
 import cv2
 import sys
 from PIL import Image
