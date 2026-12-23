@@ -1,6 +1,8 @@
 import cv2
 from PIL import Image
 from renderers import RENDERERS
+from utils.resolution import get_auto_width
+import math
 import sys
 import time
 
@@ -64,6 +66,22 @@ def play_video(path, mode="ascii", width=80):
 
     renderer = RENDERERS[mode]
 
+    render_width = width
+
+    if render_width is None:
+        video_width = cap.get(cv2.CAP_PROP_FRAME_WIDTH)
+        video_height = cap.get(cv2.CAP_PROP_FRAME_HEIGHT)
+
+        if (
+            math.isfinite(video_width)
+            and math.isfinite(video_height)
+            and video_width > 0
+            and video_height > 0
+        ):
+            render_width = get_auto_width(
+                int(video_width), int(video_height), mode
+            )
+
     fps = cap.get(cv2.CAP_PROP_FPS)
 
     if not fps > 0:
@@ -117,8 +135,14 @@ def play_video(path, mode="ascii", width=80):
 
             img = Image.fromarray(rgb_frame)
 
+            # Calculate auto width once from the first frame if metadata was unavailable
+            if render_width is None:
+                render_width = get_auto_width(
+                    img.width, img.height, mode
+                )
+
             # Render frame
-            output = renderer(img, width)
+            output = renderer(img, render_width)
 
             # Synchronize playback timing
             target_time = start_time + frame_index / fps
@@ -128,7 +152,8 @@ def play_video(path, mode="ascii", width=80):
                 time.sleep(delay)
 
             # Display frame
-            sys.stdout.write("\033[H" + output)
+            footer = "\n\033[0m\033[2KPress Ctrl+C to stop video"
+            sys.stdout.write("\033[H" + output+footer)
             sys.stdout.flush()
 
             frame_index += 1

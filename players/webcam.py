@@ -1,6 +1,7 @@
 import cv2
 from PIL import Image
 from renderers import RENDERERS
+from utils.resolution import get_auto_width
 import sys
 import time
 
@@ -57,10 +58,13 @@ def play_webcam(mode="ascii", width=80, camera_index=1):
 
     renderer = RENDERERS[mode]
 
+    render_width = width
+
     displayed_frames = 0
 
     try:
         # Clear terminal and hide cursor
+        
         sys.stdout.write("\033[2J\033[H\033[?25l")
         sys.stdout.flush()
 
@@ -84,11 +88,18 @@ def play_webcam(mode="ascii", width=80, camera_index=1):
 
             img = Image.fromarray(rgb_frame)
 
+            # Calculate auto width once from the first captured frame
+            if render_width is None:
+                render_width = get_auto_width(
+                    img.width, img.height, mode
+                )
+
             # Render frame
-            output = renderer(img, width)
+            output = renderer(img, render_width)
 
             # Overwrite previous frame
-            sys.stdout.write("\033[H" + output)
+            footer = "\n\033[0m\033[2KPress Ctrl+C to stop webcam"
+            sys.stdout.write("\033[H" + output+footer)
             sys.stdout.flush()
 
             displayed_frames += 1
