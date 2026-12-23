@@ -7,7 +7,7 @@ from rich.text import Text
 from rich import box
 
 from renderers import RENDERERS
-
+from players.webcam import detect_cameras
 
 console = Console()
 
@@ -233,19 +233,81 @@ def select_source():
 
     return path
 
-
 def select_camera():
 
-    value = ask("Camera index (default 0)")
+    console.print()
+
+    with console.status(
+        f"[{ACCENT}]Detecting available cameras...[/{ACCENT}]",
+        spinner="dots"
+    ):
+        cameras = detect_cameras()
+
+    if not cameras:
+
+        console.print(
+            "Unable to detect cameras automatically.",
+            style="yellow"
+        )
+
+        return select_camera_manually()
+
+    table = Table(
+        box=None,
+        show_header=False,
+        padding=(0, 2)
+    )
+
+    table.add_column(style=f"bold {ACCENT}")
+    table.add_column(style="bold white")
+
+    for i, camera in enumerate(cameras, start=1):
+
+        table.add_row(
+            f"{i:02}",
+            camera["name"]
+        )
+
+    manual_option = len(cameras) + 1
+
+    table.add_row(
+        f"{manual_option:02}",
+        "Manual selection"
+    )
+
+    console.print(
+        Panel(
+            table,
+            title="SELECT CAMERA",
+            border_style=ACCENT,
+            box=box.ROUNDED,
+            width=panel_width()
+        )
+    )
+
+    choice = int(ask("Select camera"))
+
+    if choice == manual_option:
+
+        return select_camera_manually()
+
+    if not 1 <= choice <= len(cameras):
+
+        raise ValueError("Invalid camera selection")
+
+    return cameras[choice - 1]["index"]
+
+def select_camera_manually():
+
+    value = ask("Enter camera index (default 0)")
 
     camera_index = int(value or "0")
 
     if camera_index < 0:
+
         raise ValueError("Invalid camera index")
 
     return camera_index
-
-
 # ==================== MODE SELECTION ====================
 
 def select_mode():
@@ -378,11 +440,16 @@ def wait_for_menu():
 
 def show_exit():
 
-    console.print(
-        "\n[bright_green]Session terminated.[/bright_green]"
-    )
+    try:
 
-    console.print(
-        "Thank you for using DeHumanize.",
-        style="dim"
-    )
+        console.print(
+            "\n[bright_green]Session terminated.[/bright_green]"
+        )
+
+        console.print(
+            "Thank you for using DeHumanize.",
+            style="dim"
+        )
+
+    except (KeyboardInterrupt, EOFError):
+        pass
