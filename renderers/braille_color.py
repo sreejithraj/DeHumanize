@@ -1,11 +1,14 @@
-from PIL import Image, ImageOps
+from PIL import Image
+import numpy as np
 
-DOT_MAP = [
-    [0, 3],
-    [1, 4],
-    [2, 5],
-    [6, 7]
-]
+
+DOT_WEIGHTS = np.array([
+    [1, 8],
+    [2, 16],
+    [4, 32],
+    [64, 128]
+], dtype=np.uint16)
+
 
 def render(img, width=80):
 
@@ -19,42 +22,60 @@ def render(img, width=80):
 
     mask = img.convert("L").convert("1")
 
-    pixels = img.load()
-    mask_pixels = mask.load()
+    pixels = np.asarray(img)
+    mask_pixels = np.asarray(mask)
 
+    # Group pixels into 4x2 Braille cells
+    pixel_blocks = pixels.reshape(
+        height, 4, width, 2, 3
+    ).transpose(0, 2, 1, 3, 4)
+
+    mask_blocks = mask_pixels.reshape(
+        height, 4, width, 2
+    ).transpose(0, 2, 1, 3)
+
+    # Calculate Braille character values
+    values = (mask_blocks * DOT_WEIGHTS).sum(
+        axis=(2, 3)
+    )
+
+    # Count active dots
+    counts = mask_blocks.sum(axis=(2, 3))
+
+    # Sum RGB values of active dots
+    rgb_sums = (
+        pixel_blocks * mask_blocks[..., None]
+    ).sum(axis=(2, 3))
+
+    # Calculate average RGB safely
+    colors = rgb_sums // np.maximum(
+        counts[..., None], 1
+    )
+
+    # Convert NumPy arrays into native Python lists
+    values = values.tolist()
+    counts = counts.tolist()
+    colors = colors.tolist()
+
+    # Generate Braille characters and ANSI sequences
     lines = []
 
-    for y in range(0, height * 4, 4):
-        line = ""
+    for y in range(height):
+        line = []
 
-        for x in range(0, width * 2, 2):
-            value = 0
-            r_sum = g_sum = b_sum = count = 0
+        for x in range(width):
 
-            for dy in range(4):
-                for dx in range(2):
+            char = chr(0x2800 + values[y][x])
 
-                    if mask_pixels[x+dx, y+dy]:
-                        value |= 1 << DOT_MAP[dy][dx]
+            if counts[y][x]:
+                r, g, b = colors[y][x]
 
-                        r, g, b = pixels[x+dx, y+dy]
-
-                        r_sum += r
-                        g_sum += g
-                        b_sum += b
-                        count += 1
-
-            char = chr(0x2800 + value)
-
-            if count:
-                r = r_sum // count
-                g = g_sum // count
-                b = b_sum // count
-
-                line += f"\033[38;2;{r};{g};{b}m{char}"
+                line.append(
+                    f"\033[38;2;{r};{g};{b}m{char}"
+                )
             else:
-                line += char
+                line.append(char)
 
-        lines.append(line + "\033[0m")
+        lines.append("".join(line) + "\033[0m")
 
     return "\n".join(lines)

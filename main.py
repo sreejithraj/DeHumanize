@@ -1,4 +1,6 @@
-from players.image import play_image, RENDERERS
+from players.image import play_image
+from renderers import RENDERERS
+
 
 def main():
     print("\n=== ASCII MEDIA PLAYER ===\n")
