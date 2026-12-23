@@ -206,7 +206,7 @@ def show_main_menu():
         )
     )
 
-    return ask("Select media type")
+    return ask("Select media type").lstrip("0")
 
 
 # ==================== USER INPUT ====================
