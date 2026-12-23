@@ -1,53 +1,18 @@
 from players.image import play_image
 from players.video import play_video
 from players.webcam import play_webcam
-from renderers import RENDERERS
 
-
-def select_media():
-
-    print("\n===== DeHumanize =====")
-    print("1. Image")
-    print("2. Video")
-    print("3. Webcam")
-    print("4. Exit")
-
-    return input("\nSelect media type: ").strip()
-
-
-def select_mode():
-
-    modes = list(RENDERERS.keys())
-
-    print("\nRendering Modes")
-    print("-" * 30)
-
-    for i, mode in enumerate(modes, start=1):
-        print(f"{i}. {mode}")
-
-    choice = int(input("\nSelect rendering mode: "))
-
-    if not 1 <= choice <= len(modes):
-        raise ValueError("Invalid rendering mode")
-
-    return modes[choice - 1]
-
-
-def select_width():
-
-    value = input(
-        "\nRendering width (Enter for auto-fit): "
-    ).strip()
-
-    if not value:
-        return None
-
-    width = int(value)
-
-    if width <= 0:
-        raise ValueError("Width must be positive")
-
-    return width
+from ui.menu import (
+    clear_screen,
+    show_main_menu,
+    select_source,
+    select_camera,
+    select_mode,
+    select_width,
+    show_error,
+    wait_for_menu,
+    show_exit
+)
 
 
 def main():
@@ -56,34 +21,25 @@ def main():
 
         try:
 
-            media = select_media()
+            media = show_main_menu()
 
             if media == "4":
-                print("\nExiting DeHumanize...")
+                show_exit()
                 break
 
             if media not in ("1", "2", "3"):
-                print("Invalid media type")
-                continue
+                raise ValueError("Invalid media type")
 
             if media in ("1", "2"):
-                path = input(
-                    "\nEnter file path or URL: "
-                ).strip().strip('"')
-
-                if not path:
-                    raise ValueError("Media path or URL cannot be empty")
+                path = select_source()
 
             else:
-                camera_index = int(
-                    input("\nCamera index (default 0): ") or "0"
-                )
-
-                if camera_index < 0:
-                    raise ValueError("Invalid camera index")
+                camera_index = select_camera()
 
             mode = select_mode()
             width = select_width()
+
+            clear_screen()
 
             if media == "1":
                 play_image(path, mode, width)
@@ -94,13 +50,22 @@ def main():
             elif media == "3":
                 play_webcam(mode, width, camera_index)
 
-            input("\nPress Enter to return to main menu...")
+            wait_for_menu()
 
         except (ValueError, OSError) as e:
-            print(f"\nError: {e}")
+
+            show_error(e)
+
+            try:
+                wait_for_menu()
+
+            except (KeyboardInterrupt, EOFError):
+                show_exit()
+                break
 
         except (KeyboardInterrupt, EOFError):
-            print("\nExiting DeHumanize...")
+
+            show_exit()
             break
 
 
