@@ -47,10 +47,10 @@ def render(img, width=80):
         pixel_blocks * mask_blocks[..., None]
     ).sum(axis=(2, 3))
 
-    # Calculate average RGB safely
-    colors = rgb_sums // np.maximum(
-        counts[..., None], 1
-    )
+    # Calculate average RGB and ensure integer values
+    colors = (
+        rgb_sums // np.maximum(counts[..., None], 1)
+    ).astype(np.uint8)
 
     # Convert NumPy arrays into native Python lists
     values = values.tolist()

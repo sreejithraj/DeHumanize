@@ -70,6 +70,8 @@ def play_video(path, mode="ascii", width=80):
         fps = 30.0
 
     frame_index = 0
+    displayed_frames = 0
+    skipped_frames = 0
 
     try:
         sys.stdout.write("\033[2J\033[H\033[?25l")
@@ -78,26 +80,59 @@ def play_video(path, mode="ascii", width=80):
         start_time = time.perf_counter()
 
         while True:
+
+            # Calculate the expected frame
+            elapsed = time.perf_counter() - start_time
+            expected_frame = int(elapsed * fps)
+
+            # Calculate how many frames we are behind
+            frames_to_skip = max(
+                0, expected_frame - frame_index
+            )
+
+            # Skip outdated frames
+            end_of_video = False
+
+            for _ in range(frames_to_skip):
+                if not cap.grab():
+                    end_of_video = True
+                    break
+
+                frame_index += 1
+                skipped_frames += 1
+
+            if end_of_video:
+                break
+
+            # Read the next frame
             success, frame = cap.read()
 
             if not success:
                 break
 
-            rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+            # Convert frame to Pillow image
+            rgb_frame = cv2.cvtColor(
+                frame, cv2.COLOR_BGR2RGB
+            )
+
             img = Image.fromarray(rgb_frame)
 
+            # Render frame
             output = renderer(img, width)
 
+            # Synchronize playback timing
             target_time = start_time + frame_index / fps
             delay = target_time - time.perf_counter()
 
             if delay > 0:
                 time.sleep(delay)
 
+            # Display frame
             sys.stdout.write("\033[H" + output)
             sys.stdout.flush()
 
             frame_index += 1
+            displayed_frames += 1
 
     except KeyboardInterrupt:
         pass
@@ -107,3 +142,18 @@ def play_video(path, mode="ascii", width=80):
 
         sys.stdout.write("\033[0m\033[?25h\n")
         sys.stdout.flush()
+
+    # Playback statistics
+    total_frames = displayed_frames + skipped_frames
+
+    skip_percentage = (
+        skipped_frames / total_frames * 100
+        if total_frames > 0 else 0
+    )
+
+    print("\nPlayback Statistics")
+    print("-" * 35)
+    print(f"Total frames:     {total_frames}")
+    print(f"Displayed frames: {displayed_frames}")
+    print(f"Skipped frames:   {skipped_frames}")
+    print(f"Skip percentage:  {skip_percentage:.2f}%")
