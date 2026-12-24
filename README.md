@@ -20,12 +20,12 @@ A terminal-based media rendering engine that transforms images, videos and live 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/neon.gif" width="100%" alt="Neon video demo">
+      <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/neon.gif" width="100%" alt="Neon video demo">
       <br>
       <code>NEON // ASCII COLOR</code>
     </td>
     <td align="center" width="50%">
-      <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/countdown.gif" width="100%" alt="Countdown video demo">
+      <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/countdown.gif" width="100%" alt="Countdown video demo">
       <br>
       <code>COUNTDOWN // HALF BLOCK</code>
     </td>
@@ -35,13 +35,13 @@ A terminal-based media rendering engine that transforms images, videos and live 
 ### Terminal Interface
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/5.png" width="100%" alt="Main menu">
+  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/5.png" width="100%" alt="Main menu">
   <br>
   <code>01 // MAIN MENU</code>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/6.png" width="100%" alt="Rendering menu">
+  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/6.png" width="100%" alt="Rendering menu">
   <br>
   <code>02 // RENDERING MODE SELECTION</code>
 </p>
@@ -81,7 +81,7 @@ A terminal-based media rendering engine that transforms images, videos and live 
 The same source image rendered using all eight rendering modes.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/dog.png" width="70%" alt="Original source image">
+  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/dog.png" width="70%" alt="Original source image">
   <br>
   <code>00 // SOURCE IMAGE</code>
 </p>
@@ -91,7 +91,7 @@ The same source image rendered using all eight rendering modes.
 Classic character-based rendering using varying character densities.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/4.png" width="100%" alt="ASCII rendering comparison">
+  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/4.png" width="100%" alt="ASCII rendering comparison">
 </p>
 
 #### Braille
@@ -99,7 +99,7 @@ Classic character-based rendering using varying character densities.
 High-density rendering using Unicode Braille patterns, with eight addressable dots per character.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/3.png" width="100%" alt="Braille rendering comparison">
+  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/3.png" width="100%" alt="Braille rendering comparison">
 </p>
 
 #### Shade Block
@@ -107,7 +107,7 @@ High-density rendering using Unicode Braille patterns, with eight addressable do
 Brightness-based rendering using Unicode shading characters.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/2.png" width="100%" alt="Shade Block rendering comparison">
+  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/2.png" width="100%" alt="Shade Block rendering comparison">
 </p>
 
 #### Half Block
@@ -115,7 +115,7 @@ Brightness-based rendering using Unicode shading characters.
 Pixel-like rendering using foreground and background colors to represent two vertically adjacent pixels per character.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/1.png" width="100%" alt="Half Block rendering comparison">
+  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/1.png" width="100%" alt="Half Block rendering comparison">
 </p>
 
 #### Live Webcam Rendering
@@ -123,7 +123,7 @@ Pixel-like rendering using foreground and background colors to represent two ver
 Live webcam feeds can be rendered using any of the eight rendering modes.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/webcam.png" width="100%" alt="Webcam rendering">
+  <img src="https://raw.githubusercontent.com/sreejithraj/DeHumanize/main/docs/assets/webcam.png" width="100%" alt="Webcam rendering">
 </p>
 
 Each rendering mode provides a different balance between visual detail, character density and computational cost.
