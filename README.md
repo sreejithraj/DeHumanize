@@ -11,10 +11,6 @@
 
 **Pixels are optional.**
 
-\
-\
-\
-
 
 A terminal-based media rendering engine that transforms images, videos and live webcam feeds into ASCII characters, Unicode patterns and ANSI-colored text.
 
