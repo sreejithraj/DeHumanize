@@ -45,6 +45,11 @@ classifiers = [
     "Topic :: Terminals"
 ]
 
+[project.urls]
+Homepage = "https://github.com/sreejithraj/DeHumanize"
+Repository = "https://github.com/sreejithraj/DeHumanize"
+Issues = "https://github.com/sreejithraj/DeHumanize/issues"
+
 [project.scripts]
 dehumanize = "dehumanize.main:main"
 
